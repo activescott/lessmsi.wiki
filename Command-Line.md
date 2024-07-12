@@ -1,4 +1,4 @@
-This is all implemented and working as of the v1.1.0 release (March 2013).
+This is all implemented and working as of the v2.1.0 release (July 2024).
 
 # Use Cases
 
@@ -51,6 +51,45 @@ Extracts `a.txt` and `b.txt` from `c:\theinstall.msi` into the directory `c:\the
 
     lessmsi x c:\theinstall.msi c:\theinstallextracted\ a.txt b.txt
 
+## Command xfo: - Flat extraction with identical file overwriting
+
+Extracts from the specified archive.
+- `switches`: Not supported.
+- `msi_name`: (required) specifies the msi to extract files from
+- `path_to_extract`: (optional) The path to extract the files to. **MUST have trailing backslash** or it will be treated as one of the `file_names`.
+- `file_names`: (optional) Names of files that you want to extract from the msi. All files are extracted if not specified.
+
+This command performs a file extraction from a given MSI file, similar to a regular extract command (x). The key difference is that this command does not preserve the folder structure present in the MSI file. Instead, it saves all extracted files in the same location. To handle any files with identical names, this command overwrites them, ensuring that only one file remains.
+
+### Examples
+
+Extracts all files from `theinstall.msi` into the current directory:
+
+    lessmsi xfo theinstall.msi
+
+Extracts `a.txt` and `b.txt` from `c:\theinstall.msi` into the directory `c:\theinstallextracted`.
+
+    lessmsi xfo c:\theinstall.msi c:\theinstallextracted\ a.txt b.txt
+
+## Command xfr: - Flat extraction with identical file renaming
+
+Extracts from the specified archive.
+- `switches`: Not supported.
+- `msi_name`: (required) specifies the msi to extract files from
+- `path_to_extract`: (optional) The path to extract the files to. **MUST have trailing backslash** or it will be treated as one of the `file_names`.
+- `file_names`: (optional) Names of files that you want to extract from the msi. All files are extracted if not specified.
+
+This command performs a file extraction from a given MSI file, similar to a regular extract command (x). The key difference is that this command does not preserve the folder structure present in the MSI file. Instead, it saves all extracted files in the same location. To handle files with identical names, this command renames each file by adding a numerical suffix indicating the order of occurrence.
+
+### Examples
+
+Extracts all files from `theinstall.msi` into the current directory:
+
+    lessmsi xfr theinstall.msi
+
+Extracts `a.txt` and `b.txt` from `c:\theinstall.msi` into the directory `c:\theinstallextracted`.
+
+    lessmsi xfr c:\theinstall.msi c:\theinstallextracted\ a.txt b.txt
 
 ## Command l: List
 
